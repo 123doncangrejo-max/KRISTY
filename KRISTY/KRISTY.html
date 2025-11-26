@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XV Años | Kristy</title>
+    <meta name="theme-color" content="#990000">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Fuentes Premium -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Great+Vibes&family=Cinzel:wght@400;600&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            /* Paleta Royal Vivid Red */
+            --red-velvet: #4a0404;    /* Fondo profundo */
+            --red-vivid: #990000;     /* Color principal vibrante */
+            --red-accent: #cc0000;    /* Brillos */
+            
+            --gold-metallic: #d4af37; /* Dorado clásico */
+            --gold-shimmer: #f9eeb8;  /* Luz dorada */
+        }
+
+        /* Configuración Base con Textura de "Papel Fino" */
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--red-velvet);
+            /* Textura sutil de ruido para efecto papel/terciopelo */
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E"),
+            radial-gradient(circle at 50% 0%, #7f0000 0%, #2a0000 100%);
+            color: #fff0f0;
+            overflow-x: hidden;
+        }
+
+        /* Tipografías de Jerarquía */
+        .font-serif-title { font-family: 'Playfair Display', serif; }
+        .font-cinzel { font-family: 'Cinzel', serif; }
+        .font-script { font-family: 'Great Vibes', cursive; }
+
+        /* Efecto Texto Oro Metálico (Gold Foil) */
+        .gold-foil {
+            background: linear-gradient(to bottom, #cfc09f 0%, #ffecb3 20%, #bf953f 40%, #b38728 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0px 1px 1px rgba(0,0,0,0.2);
+        }
+
+        /* Efecto Cristal Rojo Profundo */
+        .glass-card {
+            background: rgba(50, 0, 0, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        /* Botón Premium */
+        .btn-premium {
+            background: transparent;
+            color: var(--gold-metallic);
+            border: 1px solid var(--gold-metallic);
+            padding: 14px 40px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            font-weight: bold;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s ease;
+        }
+        .btn-premium::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 0%; height: 100%;
+            background: var(--gold-metallic);
+            z-index: -1;
+            transition: all 0.4s ease;
+        }
+        .btn-premium:hover::before { width: 100%; }
+        .btn-premium:hover { color: #2a0000; box-shadow: 0 0 20px rgba(212, 175, 55, 0.4); }
+
+        /* Animaciones Scroll */
+        .reveal-up { opacity: 0; transform: translateY(50px); transition: 1s cubic-bezier(0.2, 1, 0.3, 1); }
+        .reveal-scale { opacity: 0; transform: scale(0.9); transition: 1s cubic-bezier(0.2, 1, 0.3, 1); }
+        .active { opacity: 1; transform: translateY(0) scale(1); }
+
+        /* Separador Elegante */
+        .separator-line {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 4rem 0;
+            opacity: 0.6;
+        }
+        .separator-line::before, .separator-line::after {
+            content: "";
+            height: 1px;
+            width: 100px;
+            background: linear-gradient(90deg, transparent, #d4af37, transparent);
+            margin: 0 15px;
+        }
+        .separator-icon {
+            font-size: 1.2rem;
+            color: var(--gold-metallic);
+        }
+
+        /* Modal Overlay */
+        #modal-overlay {
+            background: radial-gradient(circle, #4a0000 0%, #000000 100%);
+        }
+
+        /* Decoración de Esquinas en Fotos */
+        .photo-frame {
+            position: relative;
+        }
+        .photo-frame::after {
+            content: '';
+            position: absolute;
+            inset: 10px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Audio -->
+    <audio id="bg-music" loop>
+        <source src="https://raw.githubusercontent.com/123doncangrejo-max/MUSICA-INVITACION-KRISTY/main/Christina%20Perri%20-%20A%20Thousand%20Years.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Modal de Bienvenida (Elegancia Pura) -->
+    <div id="modal-overlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center transition-opacity duration-1000 px-4 text-center">
+        <div class="relative p-12 border border-amber-500/20 rounded-sm max-w-lg w-full">
+            <!-- Ornamentos esquinas -->
+            <div class="absolute top-4 left-4 w-4 h-4 border-t border-l border-amber-500"></div>
+            <div class="absolute top-4 right-4 w-4 h-4 border-t border-r border-amber-500"></div>
+            <div class="absolute bottom-4 left-4 w-4 h-4 border-b border-l border-amber-500"></div>
+            <div class="absolute bottom-4 right-4 w-4 h-4 border-b border-r border-amber-500"></div>
+
+            <p class="font-cinzel text-amber-500/70 tracking-[0.4em] text-xs mb-8 uppercase">Estás invitado</p>
+            <h1 class="font-script text-7xl md:text-8xl text-white mb-8 drop-shadow-2xl animate-pulse">Kristy</h1>
+            
+            <button id="enter-btn" class="btn-premium">
+                Ver Invitación
+            </button>
+        </div>
+    </div>
+
+    <!-- Botón Música -->
+    <button id="music-btn" class="fixed bottom-8 right-8 z-40 w-12 h-12 bg-black/40 backdrop-blur border border-amber-500/50 rounded-full text-amber-400 hover:scale-110 transition duration-500 hidden flex items-center justify-center shadow-lg">
+        <i class="fas fa-music"></i>
+    </button>
+
+    <!-- PORTADA (Impacto Visual) -->
+    <header class="relative h-screen flex flex-col items-center justify-center overflow-hidden">
+        <!-- Imagen Hero Parallax -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://i.imgur.com/6FCNDvX.jpeg" class="w-full h-full object-cover object-top opacity-70 transform scale-105 animate-[kenburns_40s_infinite_alternate]">
+            <!-- Gradiente cinematográfico -->
+            <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-[#2a0000]"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#2a0000] via-transparent to-transparent opacity-90"></div>
+        </div>
+
+        <div class="relative z-10 text-center px-6 mt-10 reveal-scale active">
+            <div class="mb-6 flex items-center justify-center gap-4 opacity-80">
+                <span class="h-px w-8 bg-amber-400"></span>
+                <span class="font-cinzel text-amber-100 tracking-[0.2em] text-sm">29 . 12 . 2025</span>
+                <span class="h-px w-8 bg-amber-400"></span>
+            </div>
+            
+            <!-- Título Gigante Gold Foil -->
+            <h1 class="font-script text-[6rem] md:text-[11rem] gold-foil leading-none drop-shadow-2xl filter brightness-110 mb-2">Kristy</h1>
+            
+            <p class="font-serif-title text-2xl md:text-3xl text-white tracking-widest italic font-light">Mis XV Años</p>
+            
+            <div class="absolute bottom-[-15vh] left-1/2 transform -translate-x-1/2 animate-bounce text-amber-500/50">
+                <i class="fas fa-chevron-down text-2xl"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Frase & Mamá & Agradecimiento Especial -->
+    <section class="py-24 px-6 relative bg-gradient-to-b from-[#2a0000] to-[#4a0404]">
+        <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center gap-16">
+            
+            <!-- Foto con Marco -->
+            <div class="w-full md:w-1/2 flex justify-center reveal-up">
+                <div class="relative w-72 h-96 p-2 bg-gradient-to-br from-amber-600/40 to-transparent rounded-t-full rounded-b-[100px]">
+                    <div class="absolute inset-0 border border-amber-500/20 rounded-t-full rounded-b-[100px] m-1"></div>
+                    <img src="https://i.imgur.com/NtZmYUJ.jpeg" class="w-full h-full object-cover rounded-t-full rounded-b-[100px] shadow-2xl filter sepia-[0.15] contrast-110">
+                </div>
+            </div>
+
+            <!-- Texto Original -->
+            <div class="w-full md:w-1/2 text-center md:text-left reveal-up delay-100">
+                <i class="fas fa-quote-left text-3xl text-amber-600/30 mb-6"></i>
+                <h2 class="font-script text-5xl text-amber-500 mb-6">Amelia Perez Diaz</h2>
+                <p class="font-serif-title text-xl text-red-50 leading-relaxed font-light">
+                    "Hoy, mi corazón florece gracias al amor incondicional de mi madre. Celebro la vida, los sueños cumplidos y el camino brillante que tengo por delante. Gracias por ser la luz en mi camino."
+                </p>
+                <div class="mt-8 flex items-center justify-center md:justify-start gap-3">
+                    <span class="h-px w-12 bg-amber-600"></span>
+                    <span class="text-amber-500/60 uppercase tracking-widest text-xs font-bold">En compañía de mi madre</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Nueva Sección de Agradecimiento -->
+        <div class="mt-20 max-w-4xl mx-auto text-center reveal-up">
+            <div class="separator-line mb-10"><i class="fas fa-heart separator-icon"></i></div>
+            <p class="font-serif-title text-2xl md:text-3xl text-amber-100 leading-relaxed italic px-4">
+                "Mis XV años son mucho mas que una cifra; son el reflejo del amor, los sacrificios, y los momentos con mi mamá y mis hermanos. Hoy, gracias a ellos y a todas las personas que han sido parte de mi vida, celebro y comparto este día tan especial."
+            </p>
+        </div>
+    </section>
+
+    <!-- Countdown Minimalista -->
+    <section class="py-16 bg-[#1a0000] border-y border-amber-900/30">
+        <div class="container mx-auto px-4 text-center reveal-scale">
+            <p class="font-cinzel text-xs text-amber-500 uppercase tracking-[0.4em] mb-8">La espera termina en</p>
+            <div id="countdown" class="flex flex-wrap justify-center gap-8 md:gap-20 font-serif-title text-white">
+                <!-- JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- LUGARES (Con Fotos Reales) -->
+    <section class="py-24 bg-[#4a0404] relative">
+        <div class="container mx-auto px-6 max-w-5xl">
+            <div class="text-center mb-20 reveal-up">
+                <span class="text-amber-500 font-cinzel text-sm tracking-[0.3em] uppercase">Ubicaciones</span>
+                <h2 class="font-script text-6xl text-white mt-2">Ceremonia & Fiesta</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Tarjeta Iglesia -->
+                <div class="group relative bg-[#200505] rounded-xl overflow-hidden shadow-2xl reveal-up hover:-translate-y-2 transition duration-500 border border-amber-900/30">
+                    <!-- Foto -->
+                    <div class="h-72 overflow-hidden relative">
+                        <img src="https://i.imgur.com/9rQ5ezo.jpeg" class="w-full h-full object-cover transition duration-1000 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#200505] via-transparent to-transparent opacity-90"></div>
+                        <div class="absolute top-4 right-4 bg-black/40 backdrop-blur px-3 py-1 rounded-full border border-white/10">
+                            <i class="fas fa-church text-amber-400 text-sm"></i>
+                        </div>
+                    </div>
+                    <!-- Info -->
+                    <div class="p-8 text-center relative z-10 -mt-12">
+                        <div class="inline-block bg-[#200505] p-2 rounded-full mb-2">
+                             <div class="w-2 h-2 bg-amber-500 rounded-full animate-pulse"></div>
+                        </div>
+                        <h3 class="font-serif-title text-2xl text-white mb-1">Misa Solemne</h3>
+                        <p class="font-script text-3xl text-amber-500 mb-4">5:00 PM</p>
+                        <p class="text-gray-300 font-light text-sm mb-6 px-4">Parroquia Dulce Nombre de Jesús<br><span class="text-gray-500 text-xs">Un momento de fe y gratitud</span></p>
+                        <a href="https://maps.app.goo.gl/RKrRwPHE5qrTSap76" target="_blank" class="inline-block text-amber-400 text-xs uppercase tracking-widest border-b border-amber-400 pb-1 hover:text-white hover:border-white transition">Ver Mapa</a>
+                    </div>
+                </div>
+
+                <!-- Tarjeta Salón -->
+                <div class="group relative bg-[#200505] rounded-xl overflow-hidden shadow-2xl reveal-up delay-100 hover:-translate-y-2 transition duration-500 border border-amber-900/30">
+                    <!-- Foto -->
+                    <div class="h-72 overflow-hidden relative">
+                        <img src="https://i.imgur.com/iBJXAQH.png" class="w-full h-full object-cover transition duration-1000 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#200505] via-transparent to-transparent opacity-90"></div>
+                        <div class="absolute top-4 right-4 bg-black/40 backdrop-blur px-3 py-1 rounded-full border border-white/10">
+                            <i class="fas fa-wine-glass-alt text-amber-400 text-sm"></i>
+                        </div>
+                    </div>
+                    <!-- Info -->
+                    <div class="p-8 text-center relative z-10 -mt-12">
+                        <div class="inline-block bg-[#200505] p-2 rounded-full mb-2">
+                             <div class="w-2 h-2 bg-amber-500 rounded-full animate-pulse"></div>
+                        </div>
+                        <h3 class="font-serif-title text-2xl text-white mb-1">Recepción</h3>
+                        <p class="font-script text-3xl text-amber-500 mb-4">6:00 PM</p>
+                        <p class="text-gray-300 font-light text-sm mb-6 px-4">Salón El Cowboy<br><span class="text-gray-500 text-xs">Cena, brindis y baile</span></p>
+                        <a href="https://maps.app.goo.gl/4LAvRVAUDtXnDkaP6" target="_blank" class="inline-block text-amber-400 text-xs uppercase tracking-widest border-b border-amber-400 pb-1 hover:text-white hover:border-white transition">Ver Mapa</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galería (Diseño Masonry Limpio) -->
+    <section class="py-4 bg-black">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-1 p-1">
+            <div class="aspect-[3/4] overflow-hidden group">
+                <img src="https://i.imgur.com/njGEPRy.jpeg" class="w-full h-full object-cover opacity-70 group-hover:opacity-100 group-hover:scale-105 transition duration-700">
+            </div>
+            <div class="aspect-[3/4] overflow-hidden group">
+                <img src="https://i.imgur.com/MFLhF2S.jpeg" class="w-full h-full object-cover opacity-70 group-hover:opacity-100 group-hover:scale-105 transition duration-700">
+            </div>
+            <div class="aspect-[3/4] overflow-hidden group">
+                <img src="https://i.imgur.com/SIjHbFg.jpeg" class="w-full h-full object-cover opacity-70 group-hover:opacity-100 group-hover:scale-105 transition duration-700">
+            </div>
+            <div class="aspect-[3/4] overflow-hidden group">
+                <img src="https://i.imgur.com/b7DBALx.jpeg" class="w-full h-full object-cover opacity-70 group-hover:opacity-100 group-hover:scale-105 transition duration-700">
+            </div>
+        </div>
+    </section>
+
+    <!-- Itinerario -->
+    <section class="py-24 bg-[#2a0000] relative">
+        <div class="container mx-auto px-6 max-w-2xl relative">
+            <div class="separator-line"><i class="fas fa-hourglass-half separator-icon"></i></div>
+            <h2 class="text-center font-cinzel text-3xl text-white mb-16 uppercase tracking-widest">Programa</h2>
+            
+            <div class="space-y-10 border-l border-amber-500/20 ml-6 md:ml-10 pl-8 md:pl-10">
+                <!-- Evento 1 -->
+                <div class="relative group reveal-up">
+                    <div class="absolute -left-[45px] top-1 w-3 h-3 bg-red-600 rounded-full border border-amber-400 group-hover:scale-125 transition"></div>
+                    <div class="flex flex-col md:flex-row md:items-baseline md:justify-between">
+                        <h3 class="font-serif-title text-2xl text-white">Recepción</h3>
+                        <span class="font-script text-2xl text-amber-500">6:00 PM</span>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light mt-1">Bienvenida a los invitados</p>
+                </div>
+                 <!-- Evento 2 -->
+                <div class="relative group reveal-up delay-100">
+                    <div class="absolute -left-[45px] top-1 w-3 h-3 bg-red-600 rounded-full border border-amber-400 group-hover:scale-125 transition"></div>
+                    <div class="flex flex-col md:flex-row md:items-baseline md:justify-between">
+                        <h3 class="font-serif-title text-2xl text-white">Cena & Brindis</h3>
+                        <span class="font-script text-2xl text-amber-500">8:00 PM</span>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light mt-1">Celebración familiar</p>
+                </div>
+                 <!-- Evento 3 -->
+                <div class="relative group reveal-up delay-200">
+                    <div class="absolute -left-[45px] top-1 w-3 h-3 bg-amber-500 rounded-full shadow-[0_0_10px_#d4af37] group-hover:scale-125 transition"></div>
+                    <div class="flex flex-col md:flex-row md:items-baseline md:justify-between">
+                        <h3 class="font-serif-title text-2xl text-amber-100">Vals Principal</h3>
+                        <span class="font-script text-2xl text-amber-500">10:00 PM</span>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light mt-1">El momento mágico</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detalles (Cards Elegantes) -->
+    <section class="py-20 bg-gradient-to-t from-[#1a0000] to-[#2a0000]">
+        <div class="container mx-auto px-4 max-w-4xl grid md:grid-cols-2 gap-8">
+            
+            <div class="bg-white/5 border border-white/5 p-10 text-center rounded-sm hover:bg-white/10 transition duration-500 reveal-scale">
+                <i class="fas fa-user-tie text-3xl text-amber-500 mb-4"></i>
+                <h3 class="font-cinzel text-sm text-white uppercase tracking-widest mb-2">Dress Code</h3>
+                <p class="font-serif-title text-2xl text-amber-100 mb-4">Etiqueta Rigurosa</p>
+                <div class="flex justify-center gap-6 text-xs text-gray-400 uppercase tracking-wider">
+                    <span class="line-through decoration-red-500 decoration-2">No Rojo</span>
+                    <span class="line-through decoration-yellow-500 decoration-2">No Dorado</span>
+                </div>
+            </div>
+
+            <div class="bg-white/5 border border-white/5 p-10 text-center rounded-sm hover:bg-white/10 transition duration-500 reveal-scale delay-100">
+                <i class="fas fa-gift text-3xl text-amber-500 mb-4"></i>
+                <h3 class="font-cinzel text-sm text-white uppercase tracking-widest mb-2">Regalos</h3>
+                <p class="font-serif-title text-2xl text-amber-100 mb-4">Lluvia de Sobres</p>
+                <p class="text-gray-400 text-sm italic font-light">"Tu presencia es mi regalo más valioso"</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- RSVP Final -->
+    <section class="py-24 relative overflow-hidden text-center bg-[#800000]">
+        <!-- Patrón de fondo sutil -->
+        <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+        
+        <div class="container mx-auto px-4 relative z-10">
+            <h2 class="font-script text-6xl text-white mb-8 drop-shadow-md reveal-up">Confirmar Asistencia</h2>
+            <p class="text-red-100 mb-10 font-serif-title italic text-lg reveal-up">Por favor, confirma antes del 15 de Diciembre</p>
+            
+            <a href="https://wa.me/524871288050?text=Hola%20Kristy,%20confirmo%20mi%20asistencia." 
+               class="btn-premium bg-white/10 hover:bg-white/20 inline-block text-white border-white/50 reveal-scale">
+                Enviar Mensaje
+            </a>
+        </div>
+    </section>
+
+    <footer class="bg-black py-12 text-center border-t border-red-900/30">
+        <h2 class="font-script text-4xl text-white/30 mb-2">Kristy</h2>
+        <p class="text-[0.6rem] uppercase tracking-[0.4em] text-gray-600">XV Años . 2025</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const modal = document.getElementById('modal-overlay');
+            const enterBtn = document.getElementById('enter-btn');
+            const audio = document.getElementById('bg-music');
+            const musicBtn = document.getElementById('music-btn');
+
+            enterBtn.addEventListener('click', () => {
+                modal.classList.add('opacity-0', 'pointer-events-none');
+                
+                audio.volume = 0;
+                audio.play().then(() => {
+                    musicBtn.classList.remove('hidden');
+                    let vol = 0;
+                    const fade = setInterval(() => {
+                        if (vol < 0.8) { vol += 0.05; audio.volume = vol; }
+                        else clearInterval(fade);
+                    }, 200);
+                }).catch(() => musicBtn.classList.remove('hidden'));
+
+                initAnimations();
+            });
+
+            musicBtn.addEventListener('click', () => {
+                if(audio.paused) { audio.play(); musicBtn.classList.remove('opacity-50'); }
+                else { audio.pause(); musicBtn.classList.add('opacity-50'); }
+            });
+
+            function initAnimations() {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if(entry.isIntersecting) entry.target.classList.add('active');
+                    });
+                }, { threshold: 0.1 });
+
+                document.querySelectorAll('.reveal-up, .reveal-scale').forEach(el => observer.observe(el));
+            }
+
+            // Countdown
+            const target = new Date("Dec 29, 2025 17:00:00").getTime();
+            setInterval(() => {
+                const now = new Date().getTime();
+                const diff = target - now;
+                
+                if (diff < 0) {
+                    document.getElementById('countdown').innerHTML = "<span class='text-4xl italic'>¡Hoy es el gran día!</span>";
+                    return;
+                }
+
+                const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+
+                const item = (num, label) => `
+                    <div class="flex flex-col items-center mx-2">
+                        <span class="text-5xl md:text-7xl font-serif-title leading-none">${num}</span>
+                        <span class="text-[0.6rem] uppercase tracking-[0.3em] text-amber-500/80 mt-2">${label}</span>
+                    </div>
+                `;
+
+                document.getElementById('countdown').innerHTML = 
+                    item(d, 'Días') + 
+                    '<span class="text-4xl text-amber-900/50 self-start mt-2">/</span>' +
+                    item(h, 'Horas') + 
+                    '<span class="text-4xl text-amber-900/50 self-start mt-2">/</span>' +
+                    item(m, 'Min');
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
